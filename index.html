@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HPTU Study Hub – syllabus and previous papers</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#f4f7f5;--card:#fff;--ink:#16261f;--muted:#5a6b63;--line:#d3ddd7;
+  --accent:#1b6b50;--accent-ink:#fff;--tint:#e3efe8;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1815;--card:#16231e;--ink:#e6efea;--muted:#9bb0a6;--line:#27382f;
+  --accent:#5fcf9f;--accent-ink:#06150e;--tint:#1d3128;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1815;--card:#16231e;--ink:#e6efea;--muted:#9bb0a6;--line:#27382f;--accent:#5fcf9f;--accent-ink:#06150e;--tint:#1d3128;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(2rem,6vw,2.9rem);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
+.lead{color:var(--muted);margin:0 0 18px;max-width:60ch}
+.years{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.year{padding:14px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.year[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+input[type=search]{flex:1 1 100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+summary{cursor:pointer;padding:14px 16px;list-style:none;display:flex;gap:12px;align-items:baseline;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;color:var(--accent)}
+details[open] summary::after{content:"–"}
+.code{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;color:var(--accent);margin-right:10px}
+.name{font-weight:600}
+.meta{color:var(--muted);font-size:.88rem}
+.body{padding:0 16px 16px;border-top:1px solid var(--line)}
+h3{font-size:1rem;margin:16px 0 6px}
+ul{margin:0;padding:0;list-style:none}
+li a{display:block;padding:9px 12px;margin-bottom:4px;border-radius:6px;background:var(--tint);color:var(--ink);text-decoration:none}
+li a:hover{text-decoration:underline}
+.empty{color:var(--muted);font-size:.92rem;margin:0}
+.none{padding:22px;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
+footer{margin-top:34px;color:var(--muted);font-size:.88rem}
+footer a{color:var(--accent)}
+.common{display:block;padding:14px 16px;margin-bottom:12px;border-radius:10px;background:var(--accent);color:var(--accent-ink);text-decoration:none}
+.common span{display:block;font-size:.9rem;opacity:.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>HPTU Study Hub</h1>
+  <p class="lead" id="note"></p>
+
+  <div class="years" id="years" role="group" aria-label="Choose year"></div>
+
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search subject or code, e.g. MA-111" aria-label="Search subjects">
+    <div class="chips" id="semchips" role="group" aria-label="Filter by semester"></div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by group"></div>
+  </div>
+
+  <a class="common" id="common" href="https://www.himtu.ac.in/sites/default/files/2025-10/71023B.Tech-Group-A-and-B-1-1_watermark.pdf" target="_blank" rel="noopener"><b>1st Year common syllabus (Sem 1 and Sem 2)</b><span>All subjects, Group A and Group B. Official HPTU PDF.</span></a>
+  <div id="list"></div>
+
+  <footer>
+    <p>This is a student-made site and is not official. Always confirm the latest scheme and syllabus on the <a href="https://www.himtu.ac.in" target="_blank" rel="noopener">HPTU website</a>.</p>
+    <p>Have a paper or notes you made? Share them with the site owner to get them added.</p>
+  </footer>
+</div>
+
+<script>
+/* ===== EDIT HERE: add subjects and links =====
+   1st year subjects use  year:1  and  groups:{A:semester, B:semester}.
+   2nd, 3rd and 4th year subjects use  year:2 (or 3, 4),  sem:3 (the semester number 3 to 8)
+   and  branch:"B.Tech CSE"  (see the example at the bottom of the list).
+   Each item in syllabus, papers, notes: { title: "Shown text", url: "https://link-to-pdf" }
+   Leave a list empty [] until you have the file. */
+const SYL = [{ title:"Official first-year syllabus, all subjects (HPTU PDF)", url:"https://www.himtu.ac.in/sites/default/files/2025-10/71023B.Tech-Group-A-and-B-1-1_watermark.pdf" }];
+const SUBJECTS = [
+  { year:1, code:"PHY-111", name:"Applied Physics", groups:{A:1,B:2}, syllabus:[{ title:"PHY-111 Applied Physics syllabus (official HPTU, page 8)", url:"https://www.himtu.ac.in/sites/default/files/2025-10/71023B.Tech-Group-A-and-B-1-1_watermark.pdf#page=8" }], papers:[], notes:[ { title:"Unit 1: Relativity and Laser (AI-assisted, reviewed)", url:"notes/phy-111-unit1.html" } ] },
+  { year:1, code:"HS-111", name:"Communication Skills", groups:{A:1,B:2}, syllabus:[{ title:"HS-111 Communication Skills syllabus (official HPTU, page 9)", url:"https://www.himtu.ac.in/sites/default/files/2025-10/71023B.Tech-Group-A-and-B-1-1_watermark.pdf#page=9" }], papers:[], notes:[] },
+  { year:1, code:"EE-111", name:"Basic Electrical Engineering", groups:{A:1,B:2}, syllabus:[{ title:"EE-111 Basic Electrical Engineering syllabus (official HPTU, page 11)", url:"https://www.himtu.ac.in/sites/default/files/2025-10/71023B.Tech-Group-A-and-B-1-1_watermark.pdf#page=11" }], papers:[], notes:[] },
+  { year:1, code:"MA-111", name:"Applied Mathematics-1", groups:{A:1,B:1}, syllabus:[{ title:"MA-111 Applied Mathematics-1 syllabus (official HPTU, page 12)", url:"https://www.himtu.ac.in/sites/default/files/2025-10/71023B.Tech-Group-A-and-B-1-1_watermark.pdf#page=12" }], papers:[], notes:[] },
+  { year:1, code:"EVS-111", name:"Energy and Environment", groups:{A:1,B:2}, syllabus:[{ title:"EVS-111 Energy and Environment syllabus (official HPTU, page 13)", url:"https://www.himtu.ac.in/sites/default/files/2025-10/71023B.Tech-Group-A-and-B-1-1_watermark.pdf#page=13" }], papers:[], notes:[] },
+  { year:1, code:"CHM-111", name:"Applied Chemistry", groups:{A:2,B:1}, syllabus:[{ title:"CHM-111 Applied Chemistry syllabus (official HPTU, page 22)", url:"https://www.himtu.ac.in/sites/default/files/2025-10/71023B.Tech-Group-A-and-B-1-1_watermark.pdf#page=22" }], papers:[], notes:[] },
+  { year:1, code:"CS-111", name:"Computer Programming", groups:{A:2,B:1}, syllabus:[{ title:"CS-111 Computer Programming syllabus (official HPTU, page 24)", url:"https://www.himtu.ac.in/sites/default/files/2025-10/71023B.Tech-Group-A-and-B-1-1_watermark.pdf#page=24" }], papers:[], notes:[] },
+  { year:1, code:"EC-111", name:"Basic Electronics Engineering", groups:{A:2,B:1}, syllabus:[{ title:"EC-111 Basic Electronics Engineering syllabus (official HPTU, page 26)", url:"https://www.himtu.ac.in/sites/default/files/2025-10/71023B.Tech-Group-A-and-B-1-1_watermark.pdf#page=26" }], papers:[], notes:[] },
+  { year:1, code:"MA-121", name:"Applied Mathematics-II", groups:{A:2,B:2}, syllabus:[{ title:"MA-121 Applied Mathematics-II syllabus (official HPTU, page 27)", url:"https://www.himtu.ac.in/sites/default/files/2025-10/71023B.Tech-Group-A-and-B-1-1_watermark.pdf#page=27" }], papers:[], notes:[] },
+  { year:1, code:"UHV-111", name:"Universal Human Values and Awareness about Himachal Pradesh", groups:{A:2,B:1}, syllabus:[{ title:"UHV-111 Universal Human Values syllabus (official HPTU, page 28)", url:"https://www.himtu.ac.in/sites/default/files/2025-10/71023B.Tech-Group-A-and-B-1-1_watermark.pdf#page=28" }], papers:[], notes:[] }
+  /* Example for 2nd year (remove the comment marks and add a comma after the line above):
+  { year:2, code:"XX-201", name:"Subject name", branch:"B.Tech CSE", sem:3, syllabus:[], papers:[], notes:[] }
+  */
+];
+
+const $ = id => document.getElementById(id);
+const SEMS = {1:[1,2], 2:[3,4], 3:[5,6], 4:[7,8]};
+const YEAR_NAMES = {1:"1st Year", 2:"2nd Year", 3:"3rd Year", 4:"4th Year"};
+let year = 1, sem = 1, grp = "";
+
+function safeUrl(u){ return /^(https?:\/\/|notes\/)/i.test(u) ? u : null; }
+
+function group(title, items, emptyText){
+  const frag = document.createDocumentFragment();
+  const h = document.createElement("h3"); h.textContent = title; frag.appendChild(h);
+  const valid = items.filter(i => safeUrl(i.url));
+  if(!valid.length){
+    const p = document.createElement("p"); p.className = "empty"; p.textContent = emptyText; frag.appendChild(p);
+    return frag;
+  }
+  const ul = document.createElement("ul");
+  valid.forEach(i => {
+    const li = document.createElement("li"), a = document.createElement("a");
+    a.href = i.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = i.title;
+    li.appendChild(a); ul.appendChild(li);
+  });
+  frag.appendChild(ul);
+  return frag;
+}
+
+function matches(s, term){
+  if(s.year !== year) return false;
+  if(term && !(s.code + " " + s.name).toLowerCase().includes(term)) return false;
+  if(!sem) return true;
+  if(s.groups) return (grp ? [grp] : ["A","B"]).some(g => s.groups[g] === sem);
+  return s.sem === sem;
+}
+
+function render(){
+  const term = $("q").value.trim().toLowerCase();
+  const list = $("list"); list.textContent = "";
+  const shown = SUBJECTS.filter(s => matches(s, term));
+  if(!shown.length){
+    const d = document.createElement("div"); d.className = "none";
+    d.textContent = term
+      ? "No subjects match your search. Try a different word or semester."
+      : "Nothing added for this year or semester yet. If you have a syllabus or papers, share them with the site owner.";
+    list.appendChild(d); return;
+  }
+  shown.forEach(s => {
+    const det = document.createElement("details");
+    const sum = document.createElement("summary");
+    const left = document.createElement("span");
+    const c = document.createElement("span"); c.className = "code"; c.textContent = s.code;
+    const n = document.createElement("span"); n.className = "name"; n.textContent = s.name;
+    const m = document.createElement("div"); m.className = "meta";
+    m.textContent = s.groups
+      ? Object.entries(s.groups).map(([g, k]) => "Group " + g + ": Sem " + k).join("  |  ")
+      : s.branch + ", Sem " + s.sem;
+    left.append(c, n, m); sum.appendChild(left); det.appendChild(sum);
+    const body = document.createElement("div"); body.className = "body";
+    body.appendChild(group("Syllabus", s.syllabus, "Syllabus not added yet."));
+    body.appendChild(group("Previous papers", s.papers, "No papers added yet."));
+    body.appendChild(group("Notes", s.notes, "No notes added yet."));
+    det.appendChild(body); list.appendChild(det);
+  });
+}
+
+function chip(box, text, pressed, onClick){
+  const b = document.createElement("button");
+  b.className = "chip"; b.type = "button"; b.textContent = text;
+  b.setAttribute("aria-pressed", String(pressed));
+  b.onclick = () => {
+    [...box.children].forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    onClick(); render();
+  };
+  box.appendChild(b);
+}
+
+function buildFilters(){
+  const sbox = $("semchips"); sbox.textContent = "";
+  [...SEMS[year], 0].forEach(v => chip(sbox, v ? "Sem " + v : "Both sems", v === sem, () => { sem = v; }));
+  const gbox = $("chips"); gbox.textContent = "";
+  ["", "A", "B"].forEach(v => chip(gbox, v ? "Group " + v : "All groups", v === grp, () => { grp = v; }));
+  gbox.hidden = year !== 1;
+  $("common").hidden = year !== 1;
+  $("note").textContent = year === 1
+    ? "First year is common to all branches. Group A: Civil, Computer Science (all types), Information Technology, Electronics and Communication. Group B: Electrical, Electrical and Electronics, Mechanical, Textile."
+    : "Syllabus and papers for " + YEAR_NAMES[year] + " depend on your branch, so each subject shows its branch.";
+}
+
+function buildYears(){
+  const box = $("years");
+  [1,2,3,4].forEach(y => {
+    const b = document.createElement("button");
+    b.className = "year"; b.type = "button"; b.textContent = YEAR_NAMES[y];
+    b.setAttribute("aria-pressed", String(y === year));
+    b.onclick = () => {
+      year = y; sem = SEMS[y][0]; grp = "";
+      [...box.children].forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      buildFilters(); render();
+    };
+    box.appendChild(b);
+  });
+}
+
+$("q").addEventListener("input", render);
+buildYears(); buildFilters(); render();
+</script>
+</body>
+</html>
